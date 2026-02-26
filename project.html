@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days Lived Calculator</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="project_container">
+        <h2 class="main_heading">Days lived Calculator</h2>
+        <p class="prompt_para">Enter your date of birth :</p>
+        <input type="date" class="date_input" id="dob_input">      
+        <br>        
+        <button class="fetch_result" onclick="calculatedate()">Calculate</button>    
+        <div class="result-text" id="result"></div>
+    </div>
+    <script>
+        function calculatedate() {
+            const dob = document.getElementById('dob_input').value;
+            const resultDisplay = document.getElementById('result');
+            if (!dob) {
+                resultDisplay.innerText = "Please select a date.";
+                return;
+            }
+            const dateobj = new Date(dob);
+            const today = new Date();
+            const datediff = Math.abs(today - dateobj);
+            const daydiff = Math.floor(datediff / (1000 * 60 * 60 * 24));
+            resultDisplay.innerText = "You have lived for  " + daydiff.toLocaleString() + " days!";
+        }
+    </script>
+
+</body>
+</html>
